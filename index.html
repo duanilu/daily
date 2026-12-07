@@ -6,6 +6,7 @@
   <meta name="description" content="Daily Desk - 一个安静、好用的个人工作台">
   <meta name="theme-color" content="#f6f5f2">
   <title>Daily Desk · 个人工作台</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -109,7 +110,7 @@
 
           <form id="taskForm" class="input-row" autocomplete="off">
             <label class="sr-only" for="taskInput">新待办内容</label>
-            <input id="taskInput" type="text" maxlength="80" placeholder="添加一件今天要做的事，回车确认">
+            <input id="taskInput" type="text" maxlength="80" placeholder="添加待办">
             <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-plus"/></svg><span>添加</span></button>
           </form>
 
@@ -127,11 +128,11 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <span class="card-icon tint-amber"><svg class="icon"><use href="#i-note"/></svg></span>
-              <div><h2 id="noteTitle">快速速记</h2><p class="card-sub">想到什么，随手记下</p></div>
+              <div><h2 id="noteTitle">快速速记</h2></div>
             </div>
           </div>
           <label class="sr-only" for="noteInput">速记内容</label>
-          <textarea id="noteInput" class="note-area" placeholder="此刻的想法、待确认的信息、临时灵感……" spellcheck="false"></textarea>
+          <textarea id="noteInput" class="note-area" placeholder="随记…" spellcheck="false"></textarea>
           <div class="note-foot">
             <span id="noteStatus" class="save-status">自动保存到本机</span>
             <span id="noteCount" class="char-count">0 字</span>
@@ -142,7 +143,7 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <span class="card-icon tint-violet"><svg class="icon"><use href="#i-spark"/></svg></span>
-              <div><h2 id="habitsTitle">习惯打卡</h2><p class="card-sub">点按圆点补记最近 7 天</p></div>
+              <div><h2 id="habitsTitle">习惯打卡</h2></div>
             </div>
           </div>
           <div class="week-head"><span>习惯</span><div class="week-days" id="weekDays"></div><span>连续</span></div>
@@ -153,7 +154,7 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <span class="card-icon tint-rose"><svg class="icon"><use href="#i-target"/></svg></span>
-              <div><h2 id="focusTitle">专注时刻</h2><p class="card-sub">一段时间只做一件事</p></div>
+              <div><h2 id="focusTitle">专注时刻</h2></div>
             </div>
           </div>
           <div class="focus-clock" id="focusClock">25:00</div>
@@ -172,7 +173,7 @@
           <div class="card-head">
             <div class="card-title-wrap">
               <span class="card-icon tint-blue"><svg class="icon"><use href="#i-link"/></svg></span>
-              <div><h2 id="linksTitle">常用链接</h2><p class="card-sub">一键抵达常去的地方</p></div>
+              <div><h2 id="linksTitle">常用链接</h2></div>
             </div>
             <button id="addLinkToggle" class="icon-btn icon-btn-border" type="button" aria-label="添加链接" title="添加链接"><svg class="icon"><use href="#i-plus"/></svg></button>
           </div>
