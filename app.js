@@ -362,10 +362,40 @@
     renderLinks();
   });
 
+  let themeAnimating = false;
+
+  function switchTheme(nextTheme) {
+    const overlay = $('#themeTransition');
+    const toggle = $('#themeToggle');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced || !overlay) {
+      state.theme = nextTheme;
+      saveState();
+      applyTheme();
+      return;
+    }
+
+    if (themeAnimating) return;
+    themeAnimating = true;
+    toggle.disabled = true;
+
+    overlay.className = 'theme-transition is-playing to-' + (nextTheme === 'dark' ? 'dark' : 'light');
+    window.setTimeout(() => {
+      state.theme = nextTheme;
+      saveState();
+      applyTheme();
+    }, 360);
+    window.setTimeout(() => overlay.classList.add('is-ending'), 680);
+    window.setTimeout(() => {
+      overlay.className = 'theme-transition';
+      toggle.disabled = false;
+      themeAnimating = false;
+    }, 900);
+  }
+
   $('#themeToggle').addEventListener('click', () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState();
-    applyTheme();
+    switchTheme(state.theme === 'dark' ? 'light' : 'dark');
   });
 
   applyTheme();
