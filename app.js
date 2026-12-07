@@ -364,38 +364,74 @@
 
   let themeAnimating = false;
 
-  function switchTheme(nextTheme) {
-    const overlay = $('#themeTransition');
-    const toggle = $('#themeToggle');
+  function commitTheme(nextTheme) {
+    state.theme = nextTheme;
+    saveState();
+    applyTheme();
+  }
+
+  function switchTheme(nextTheme, event) {
+    if (themeAnimating) return;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduced || !overlay) {
-      state.theme = nextTheme;
-      saveState();
-      applyTheme();
+    // 尊重系统「减少动态效果」设置：直接切换
+    if (reduced) {
+      commitTheme(nextTheme);
       return;
     }
 
-    if (themeAnimating) return;
+    // 现代浏览器：从按钮位置扩散的圆形揭示
+    if (document.startViewTransition) {
+      themeAnimating = true;
+      const root = document.documentElement;
+      const rect = event && event.currentTarget
+        ? event.currentTarget.getBoundingClientRect()
+        : { left: window.innerWidth - 44, top: 28, width: 0, height: 0 };
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      root.style.setProperty('--vt-x', x + 'px');
+      root.style.setProperty('--vt-y', y + 'px');
+      root.style.setProperty('--vt-r', radius + 'px');
+
+      const transition = document.startViewTransition(() => {
+        root.classList.add('no-transitions');
+        commitTheme(nextTheme);
+      });
+      transition.finished.finally(() => {
+        root.classList.remove('no-transitions');
+        themeAnimating = false;
+      });
+      return;
+    }
+
+    // 降级：日出日落遮罩动画 + 全局平滑过渡
+    const overlay = $('#themeTransition');
+    const toggle = $('#themeToggle');
+    if (!overlay) {
+      commitTheme(nextTheme);
+      return;
+    }
     themeAnimating = true;
     toggle.disabled = true;
+    document.body.classList.add('theme-animating');
 
     overlay.className = 'theme-transition is-playing to-' + (nextTheme === 'dark' ? 'dark' : 'light');
-    window.setTimeout(() => {
-      state.theme = nextTheme;
-      saveState();
-      applyTheme();
-    }, 360);
-    window.setTimeout(() => overlay.classList.add('is-ending'), 680);
+    window.setTimeout(() => commitTheme(nextTheme), 340);
+    window.setTimeout(() => overlay.classList.add('is-ending'), 620);
     window.setTimeout(() => {
       overlay.className = 'theme-transition';
+      document.body.classList.remove('theme-animating');
       toggle.disabled = false;
       themeAnimating = false;
-    }, 900);
+    }, 820);
   }
 
-  $('#themeToggle').addEventListener('click', () => {
-    switchTheme(state.theme === 'dark' ? 'light' : 'dark');
+  $('#themeToggle').addEventListener('click', (event) => {
+    switchTheme(state.theme === 'dark' ? 'light' : 'dark', event);
   });
 
   applyTheme();
